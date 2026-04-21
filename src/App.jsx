@@ -4,7 +4,6 @@ import './App.css'
 function App() {
   const [input, setInput] = useState("")
 
-  // This useEffect is taken from chatgpt (for keyboard support)
   useEffect(() => {
     const handleKeyDown = (e) => {
       const key = e.key;
@@ -26,12 +25,12 @@ function App() {
         }
       }
 
-      // Backspace = delete
+      // Backspace -> delete
       if (key === "Backspace") {
         setInput((prev) => prev.slice(0, -1));
       }
 
-      // Escape = clear
+      // Escape -> clear
       if (key === "Escape") {
         setInput("");
       }
@@ -50,7 +49,7 @@ function App() {
 
   const CbtnEQL = () => {
     try {
-      // Expression evaluate karo
+      // Expression evaluate karna :-
       const output = Function(`return ${input}`)();
       // Result ko input box mein hi dikhana:-
       // setInput(eval(input)); // I have one another better way to do this thing
